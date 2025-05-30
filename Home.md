@@ -8,17 +8,14 @@ José Eduardo Sánchez Martínez | A01738476<br>
 ***
 
 ## Descripción
-El objetivo de la actividad almacenada en este repositorio es desarrollar una aplicación que permita interactuar con objetos gráficos como los que se muestran en la imagen a continuación:
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/ce07f19a-5c07-4a5d-ab80-25de37c7f76c" alt="Interfaz-gráfica" width="300">
-</p>
+El objetivo de la actividad almacenada en este repositorio es realizar un programa en Python, para que en la Raspberry se pueda jugar en una animación de 800x600 pixeles, donde el objeto a animar se desplaza a lo largo y ancho de la pantalla de juego, tomando como referencia el siguiente código: [pygame/examples/chimp.py](https://www.pygame.org/docs/tut/chimp.py.html)
 
 El desarrollo cuenta con las siguientes **características**:
-* El diseño de la GUI fue realizado usando la herramienta PyQt.
-* El usuario rellena el espacio con el nombre del archivo que se va a crear, el texto que se va a escribir en el archivo y el número de veces que se van a escribir el texto indicado en el archivo.
-* Después de llenar los espacios, el usuario puede dar click en el botón analizar y el programa entregará como resultado el número de vocales y consonantes que contiene el archivo creado.
+* El juego debe cambiar el área de juego del código original por un área de 800x600 pixeles, donde el objeto a animar se desplaza a lo largo y ancho de la pantalla de juego
+* Se debe cambiar el objeto de animación, es decir, no usar la imagen chimp y sustituirla por otra de 54x79 pixeles.
+* Se deben cambiar los efectos sonoros del juego.
 
-Las herramientas empleadas incluyen la Raspberry Pi 4, el software [Qt Designer](https://build-system.fman.io/qt-designer-download), y Python 3 en la Raspberry junto con la librería `PyQt5`.
+Las herramientas empleadas incluyen la Raspberry Pi 4 y Python 3 en la Raspberry junto con la librería `pygame` (además de `os` y `random`).
 
 Por otro lado, para garantizar la validez de los resultados, se documentará el código usado y la compilación. Además, las librerías utilizadas y las condiciones del sistema, como el sistema operativo, arquitectura y versiones utilizadas, se especificarán para asegurar la reproducibilidad del experimento
 
