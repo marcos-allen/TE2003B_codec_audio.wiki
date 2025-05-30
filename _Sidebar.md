@@ -1,0 +1,5 @@
+### [1. Descripción](https://github.com/Jose05M/TE2003B_PyQt/wiki#descripci%C3%B3n)
+### [2. Metodología](https://github.com/marcos-allen/TE2003B_codec_audio/wiki/Metodolog%C3%ADa)
+### [3. Código empleado](https://github.com/marcos-allen/TE2003B_codec_audio/wiki/C%C3%B3digo-empleado)
+### [4. Resultados](https://github.com/marcos-allen/TE2003B_codec_audio/wiki/Resultados)
+### [5. Conclusiones](https://github.com/marcos-allen/TE2003B_codec_audio/wiki/Conclusiones)
