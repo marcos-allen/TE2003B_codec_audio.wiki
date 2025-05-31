@@ -66,7 +66,7 @@ def load_sound(name):
 
 ___
 ### Clase Fist
-La clase fist es una de las dos clases creadas para los objetos del videojuego.
+La clase Fist es una de las dos clases creadas para los objetos del videojuego.
 ``` python
 class Fist(pygame.sprite.Sprite):
     """moves a clenched fist on the screen, following the mouse"""
@@ -100,21 +100,23 @@ hola
 
 ___
 ### Clase Chimp
-La clase fist es una de las dos clases creadas para los objetos del videojuego.
+La clase Chimp es la otra clase creada para los objetos del videojuego. En el resultado final, es representado visualmente por una imagen de un pescado. Esta clase mueve al objeto (pesacado) a través de la pantalla de forma horizontal, y se modificó para que también permitiera un movimiento vertical; asimismo, gira cuando es atrapado (con un clic del mouse).
+
+La clase comienza con su constructor que permite inicializar los sprites para obtener las animaciones del objeto, y también carga la imagen del pescado. Asimismo, define varios parámetros donde se resaltan el área del objeto la cual es importante para las interacciones del usuario, y el atributo dizzy (con un valor inicial de falso) que es utilizado por la lógica de control del objeto.
 ``` python
 class Chimp(pygame.sprite.Sprite):
-    """moves a monkey critter across the screen. it can spin the
-    monkey when it is punched."""
 
     def __init__(self):
-        pygame.sprite.Sprite.__init__(self)  # call Sprite initializer
+        pygame.sprite.Sprite.__init__(self)
         self.image, self.rect = load_image("fish.png", -1)
         screen = pygame.display.get_surface()
         self.area = screen.get_rect()
         self.rect.topleft = 10, 10
         self.move = 9
         self.dizzy = False
-
+```
+Después, se define el método update para la clase, que se encarga del control del objeto dependiendo del atributo dizzy (activado cuando el usuario hace clic sobre el pescado); de este modo, cuando es verdadero, el objeto gira y cuando es falso camina, esto a través de otros métodos de la clase que se definen más adelante.
+``` python
     def update(self):
         """walk or spin, depending on the monkeys state"""
         if self.dizzy:
@@ -122,10 +124,11 @@ class Chimp(pygame.sprite.Sprite):
         else:
             self._walk()
 ```
-hola
+El método walk permite que el objeto (pescado) se mueve sobre la pantalla. En el código original el funcionamiento hacía que el objeto se moviera de forma horizontal en la pantalla, manteniendo su posición horizontal; y, que cuando alcanzara los límites de la pantalla, girará y continuara sobre la línea en sentido contrario. Esto, se lograba actualizando la posición en x cuando se alcanzarán los límites, y cambiando el sentido del movimiento con signos.
+
+El código agregado permite que al objeto desplazarse por toda la pantalla, agregando lógica para el desplazamiento de forma vertical. En este caso, se mantuvo el código original, sin embargo se agregaron nuevas líneas de código que permiten generar una posición aleatoria en el eje vertical cuando el pescado alcance los límites horizontales; es decir, cuando el pescado llegue a los bordes de la ventana, continuará moviéndose en sentido contrario al que llevaba sobre una posición aleatoria en el eje Y.
 ``` python
     def _walk(self):
-        """move the monkey across the screen, and turn at the ends"""
         newpos = self.rect.move((self.move, 0))
         if not self.area.contains(newpos):
             if self.rect.left < self.area.left or self.rect.right > self.area.right:
@@ -133,17 +136,16 @@ hola
                 newpos = self.rect.move((self.move, 0))
                 self.image = pygame.transform.flip(self.image, True, False)
 
-                """new code: changes Y axis position"""
+                #new code
                 max_y = self.area.height - self.rect.height
                 new_y = random.randint(0, max_y)
                 newpos.top = new_y
 
         self.rect = newpos
 ```
-hola
+El método spin hace que el objeto con la imagen del pescado gire, esto se logra con una animación donde la imagen se rota sobre su propio eje.
 ``` python
     def _spin(self):
-        """spin the monkey image"""
         center = self.rect.center
         self.dizzy = self.dizzy + 12
         if self.dizzy >= 360:
@@ -153,50 +155,42 @@ hola
             rotate = pygame.transform.rotate
             self.image = rotate(self.original, self.dizzy)
         self.rect = self.image.get_rect(center=center)
-
+```
+Finalmente, el método `punched` causa que el objeto (pescado) comience a girar (con el método spin), esto cambiando el valor del atributo dizzy de falso a verdadero. Este método, como se define dentro de la función main, ocurrira cuando el usuario haga clic con el mouse sobre el objeto .
+``` python
     def punched(self):
-        """this will cause the monkey to start spinning"""
         if not self.dizzy:
             self.dizzy = True
             self.original = self.image
 ```
-hola
 
 ___
 ### Función main
-La clase fist es una de las dos clases creadas para los objetos del videojuego.
+La función main es llamada cuando el programa comienza y se encarga de inicializar diversos parámetros y después el programa ejecuta un bucle. Esta función comienza con la inicialización con la librería `pygame`, también define el tamaño de la pantalla de 800x600 píxeles, define la leyenda de la ventana como "TE2003B" y hace que el mouse sea invisible (ya que controla al gato como se explicó previamente).
 ``` python
 def main():
-    """this function is called when the program starts.
-    it initializes everything it needs, then runs in
-    a loop until the function returns."""
-    # Initialize Everything
     pygame.init()
     screen = pygame.display.set_mode((800, 600))
     pygame.display.set_caption("TE2003B")
     pygame.mouse.set_visible(False)
 ```
-hola
+Posteriormente, dentro de la función main se crea el fondo con un color azul claro de RGB(204, 235, 255) y crea el texto "TE2003B Diseño de sistemas en chip" con un tamaño 36 que va a aparecer arriba en el centro del fondo, y finalmente muestra el fondo creado en la ventana.
 ``` python
-    # Create The Background
     background = pygame.Surface(screen.get_size())
     background = background.convert()
     background.fill((204, 235, 255))
 
-    # Put Text On The Background, Centered
     if pygame.font:
         font = pygame.font.Font(None, 36)
         text = font.render("TE2003B Diseño de sistemas en chip", True, (10, 10, 10))
         textpos = text.get_rect(centerx=background.get_width() // 2)
         background.blit(text, textpos)
 
-    # Display The Background
     screen.blit(background, (0, 0))
     pygame.display.flip()
 ```
-hola
+Después en la función se preparan los objetos utilizados en el juego, se cargan los audios .wav utilizados y se instancian las clases creadas anteriormente (Chimp y Fist) para crear los objetos del juego, es decir el gato y el pescado.
 ``` python
-    # Prepare Game Objects
     whiff_sound = load_sound("miau2.wav")
     punch_sound = load_sound("miau.wav")
     chimp = Chimp()
@@ -204,9 +198,8 @@ hola
     allsprites = pygame.sprite.RenderPlain((chimp, fist))
     clock = pygame.time.Clock()
 ```
-hola
+El juego se ejecuta dentro de un bucle infinito (`while True`), y para salir del juego se puede salir con el botón de cerrar de la ventana o presionando la tecla "esc". Asimismo, aquí se agrega la lógica con el mouse que permite al jugador (representado por el gato) atrapar al pescado, y también se reproducen los audios correspondientes para cada acción, dependiendo de si se ha atrapado o no el pescado; además, también se actualizan los sprites "dibujando" en la ventana durante la ejecución, lo que permite obtener las anaimaciones del juego.
 ``` python
-    # Main Loop
     going = True
     while going:
         clock.tick(60)
@@ -228,14 +221,12 @@ hola
 
         allsprites.update()
 
-        # Draw Everything
         screen.blit(background, (0, 0))
         allsprites.draw(screen)
         pygame.display.flip()
 
     pygame.quit()
 ```
-hola
 
 ___
 ### Llamado a función main
