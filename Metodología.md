@@ -70,7 +70,8 @@ Se utilizaron:
 
 Para ejecutar el programa, se utilizan los siguientes comandos desde la terminal:
 
-```bash
+```
+bash
 cd PyQt_Codec/chimp
 python3 chimp.py
 ```
