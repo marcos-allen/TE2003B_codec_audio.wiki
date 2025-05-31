@@ -70,9 +70,7 @@ Se utilizaron:
 
 Para ejecutar el programa, se utilizan los siguientes comandos desde la terminal:
 
-```bash
-cd PyQt_Codec/chimp
-python3 chimp.py
+` cd PyQt_Codec/chimp ` `python3 chimp.py`
 
     > Nota: Si se tiene problemas al ejecutar el código es recomendable que se le otorgen permisos de ejecución. Esto se realiza con  `chmod +x chimp.py`
 
