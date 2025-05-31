@@ -30,7 +30,7 @@ Posteriormente, se utiliza la librería `os` para determinar el directorio princ
 
 ___
 ### Función `load_image(name, colorkey=None)`
-La función load_image procesa los recursos de imágenes utilizados por el videojuego.
+La función load_image procesa las imágenes utilizadas por el videojuego, localizándolas en el directorio indicado previamente.
 ``` python
 def load_image(name, colorkey=None):
     fullname = os.path.join(data_dir, name)
@@ -43,11 +43,10 @@ def load_image(name, colorkey=None):
         image.set_colorkey(colorkey, pygame.RLEACCEL)
     return image, image.get_rect()
 ```
-...
 
 ___
 ### Función `load_sound(name)`
-La función load_sound procesa los recursos de audio utilizados por el videojuego.
+La función load_sound procesa los recursos de audio utilizados por el videojuego, localizándolos en el directorio indicado previamente.
 ``` python
 def load_sound(name):
     class NoneSound:
@@ -62,20 +61,22 @@ def load_sound(name):
 
     return sound
 ```
-...
 
 ___
 ### Clase Fist
-La clase Fist es una de las dos clases creadas para los objetos del videojuego.
+La clase Fist es una de las dos clases creadas para los objetos del videojuego. En el resultado final, es representado visualmente por una imagen de una pata de gato. Esta clase mueve al objeto (gato) a través de la pantalla siguiendo los movimientos del mouse.
+
+La clase comienza con su constructor que permite inicializar los sprites para obtener las animaciones del objeto, y también carga la imagen del gato. Asimismo, define el atributo "punching" como falso, el cual como se menciona más adelante está relacionado con las acciones del usuario con el clic del mouse.
 ``` python
 class Fist(pygame.sprite.Sprite):
-    """moves a clenched fist on the screen, following the mouse"""
 
     def __init__(self):
-        pygame.sprite.Sprite.__init__(self)  # call Sprite initializer
+        pygame.sprite.Sprite.__init__(self)
         self.image, self.rect = load_image("cat_paw.png", -1)
         self.punching = False
-
+```
+El método update de la clase permite que el objeto se mueva a través de la pantalla con base en la posición del mouse, lo que permite que el usuario tenga el control.
+``` python
     def update(self):
         """move the fist based on the mouse position"""
         pos = pygame.mouse.get_pos()
@@ -83,26 +84,25 @@ class Fist(pygame.sprite.Sprite):
         if self.punching:
             self.rect.move_ip(5, 10)
 ```
-hola
+El método punch regresa verdadero cuando el objeto colisiona con el objetivo, en otras palabras cuando el gato consigue atrapar al pez. Para esto, asigna un valor de verdadero al atributo punching y requiere recibir como parámetro al objeto correspodiente al objetivo para detectar el hitbox y saber si ha habido una colisión o no. Como se menciona más adelante en la explicación de la función main, este método se activa con el clic del mouse y dependiendo del valor regresado por el método el main se encarga de reproducir uno de los dos posibles audios.
 ``` python
     def punch(self, target):
-        """returns true if the fist collides with the target"""
         if not self.punching:
             self.punching = True
             hitbox = self.rect.inflate(-5, -5)
             return hitbox.colliderect(target.rect)
-
+```
+El método unpunch se llama para "jalar el puño de regreso", lo que regresa el objeto a su estado default. A nivel código asigna un valor de falso al atributo punching, y como se menciona más adelante, este método se llama cuando el botón del mouse deja de ser presionado (o en otras palabras, cuando se suelta el clic).
+``` python
     def unpunch(self):
-        """called to pull the fist back"""
         self.punching = False
 ```
-hola
 
 ___
 ### Clase Chimp
-La clase Chimp es la otra clase creada para los objetos del videojuego. En el resultado final, es representado visualmente por una imagen de un pescado. Esta clase mueve al objeto (pesacado) a través de la pantalla de forma horizontal, y se modificó para que también permitiera un movimiento vertical; asimismo, gira cuando es atrapado (con un clic del mouse).
+La clase Chimp es la otra clase creada para los objetos del videojuego. En el resultado final, es representado visualmente por una imagen de un pescado. Esta clase mueve al objeto (pescado) a través de la pantalla de forma horizontal, y se modificó para que también permitiera un movimiento vertical; asimismo, gira cuando es atrapado (con un clic del mouse).
 
-La clase comienza con su constructor que permite inicializar los sprites para obtener las animaciones del objeto, y también carga la imagen del pescado. Asimismo, define varios parámetros donde se resaltan el área del objeto la cual es importante para las interacciones del usuario, y el atributo dizzy (con un valor inicial de falso) que es utilizado por la lógica de control del objeto.
+La clase comienza con su constructor que permite inicializar los sprites para obtener las animaciones del objeto, y también carga la imagen del pescado. Asimismo, define varios parámetros donde se resaltan el área del objeto la cual es importante para las interacciones del usuario, y el atributo "dizzy" (con un valor inicial de falso) que es utilizado por la lógica de control del objeto.
 ``` python
 class Chimp(pygame.sprite.Sprite):
 
